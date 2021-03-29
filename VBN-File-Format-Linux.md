@@ -1,7 +1,3 @@
-<p>
-<h1>VBN File Format</h1>
-</p>
-
 <table>
 <tr><th><h3>VBN file format V1 (Linux - SEP 12 +)</h3></th><th><h3>VBN file format V2 (Linux - SEP 12 +)</h3></th></tr>
 <tr valign="top"><td>
@@ -32,9 +28,9 @@
 | 9884   | 16     | Unknown               | Will require further investigation as to the purpose of this entry.                      |
 | 9900   | 36     | Unknown               | Will require further investigation as to the purpose of this entry.                      |
 | 9936   | 4      | Quarantine Data Size  | Size of Quarantined Data (bytes)                                                         |
-| 9940   | 4      | Date Created          | Indicates a time of creation of object on the file system. (Unix: 32 bit Hex)            |
-| 9944   | 4      | Date Accessed         | Indicates a time of last access of an object. (Unix: 32 bit Hex)                         |
-| 9948   | 4      | Date Modified         | Indicates a time of last modification of content. (Unix: 32 bit Hex)                     |
+| 9940   | 4      | Date Modified         | Indicates a time of last modification of content. (Unix: 32 bit Hex)                     |
+| 9944   | 4      | Date Created          | Indicates a time of creation of object on the file system. (Unix: 32 bit Hex)            |
+| 9948   | 4      | Date Accessed         | Indicates a time of last access of an object. (Unix: 32 bit Hex)                         |
 | 9952   | 4      | VBin Time             | Time data was quarantined. (Unix: 32 bit Hex)                                            |
 | 9956   | 8      | Unknown               | Will require further investigation as to the purpose of this entry.                      |
 | 9964   | 16     | Unique ID             | Unique GUID                                                                              |
@@ -67,12 +63,14 @@
 | 5212   | 4      | Data Type             | Value which can describe the subsequent data. (0x1 = No dates, 0x2 = Dates)              |
 | 5216   | 4      | Record ID             | VBin ID/VBN Name                                                                         |
 | 5220   | 40     | Unknown               | Will require further investigation as to the purpose of this entry.                      |
-| 5260   | 4      | Date Modified         | Indicates a time of last modification of content. (Unix: 32 bit Hex)                     |
-| 5264   | 4      | Date Created          | Indicates a time of creation of object on the file system. (Unix: 32 bit Hex)            |
-| 5268   | 4      | Date Accessed         | Indicates a time of last access of an object. (Unix: 32 bit Hex)                         |
-| 5272   | 4      | VBin Time             | Time file was quarantined. (Unix: 32 bit Hex)                                            |
-| 5276   | 4      | Data Type             | Value which can describe the subsequent data. (0x0 = No storage info, 0x2 = Storage info |
-| 5280   | 452    | Unknown               | Will require further investigation as to the purpose of this entry.                      |
+| 5260   | 4      | Quarantine Data Size  | Size of Quarantined Data (bytes)                                                         |
+| 5264   | 4      | Unknown               | Will require further investigation as to the purpose of this entry.                      |
+| 5268   | 4      | Date Modified         | Indicates a time of last modification of content. (Unix: 32 bit Hex)                     |
+| 5272   | 4      | Date Created          | Indicates a time of creation of object on the file system. (Unix: 32 bit Hex)            |
+| 5276   | 4      | Date Accessed         | Indicates a time of last access of an object. (Unix: 32 bit Hex)                         |
+| 5280   | 4      | VBin Time             | Time file was quarantined. (Unix: 32 bit Hex)                                            |
+| 5284   | 4      | Data Type             | Value which can describe the subsequent data. (0x0 = No storage info, 0x2 = Storage info |
+| 5288   | 444    | Unknown               | Will require further investigation as to the purpose of this entry.                      |
 | 5732   | 48     | Storage Name          | Appears to always be FileSystem                                                          |
 | 5780   | 4      | Storage Instance ID   | Will require further investigation as to the purpose of this entry.                      |
 | 5784   | 4096   | Storage Key           | Will require further investigation as to the purpose of this entry.                      |
@@ -80,27 +78,29 @@
 | 9884   | 4      | Unknown               | Will require further investigation as to the purpose of this entry.                      |
 | 9888   | 44     | Unknown               | Will require further investigation as to the purpose of this entry.                      |
 | 9932   | 4      | Data Type             | Value which can describe the subsequent data.                                            |
-| 9936   | 4      | Quarantine Data Size  | Size of Quarantined Data (bytes)                                                         |
-| 9940   | 4      | Date Created          | Indicates a time of creation of object on the file system. (Unix: 32 bit Hex)            |
-| 9944   | 4      | Date Accessed         | Indicates a time of last access of an object. (Unix: 32 bit Hex)                         |
+| 9936   | 4      | Unknown               | Will require further investigation as to the purpose of this entry.                      |
+| 9940   | 4      | Quarantine Data Size  | Size of Quarantined Data (bytes)                                                         |
+| 9944   | 4      | Unknown               | Will require further investigation as to the purpose of this entry.                      |
 | 9948   | 4      | Date Modified         | Indicates a time of last modification of content. (Unix: 32 bit Hex)                     |
-| 9952   | 4      | VBin Time             | Time data was quarantined. (Unix: 32 bit Hex)                                            |
-| 9956   | 8      | Unknown               | Will require further investigation as to the purpose of this entry.                      |
-| 9964   | 16     | Unique ID             | Unique GUID                                                                              |
-| 9980   | 4096   | Unknown               | Will require further investigation as to the purpose of this entry.                      |
-| 14076  | 4      | Unknown               | Will require further investigation as to the purpose of this entry.                      |
-| 14080  | 4      | Record Type           | 0x0 = Hybrid, 0x1 = Meta, 0x2 = Quarantine                                               |
-| 14084  | 4      | Quarantine Session ID | Name of subfolder where VBN is stored                                                    |
-| 14088  | 4      | Remediation Type      | Type of remediation<br><br>0 None<br>2000 Registry<br>2001 File<br>2002 Process<br>2003 Batch File<br>2004 INI File<br>2005 Service<br>2006 Infected File<br>2007 COM Object<br>2008 Host File Entry<br>2009 Directory<br>2010 Layered Service Provider<br>2011 Internet Browser Cache |
-| 14092  | 4      | Unknown               | Will require further investigation as to the purpose of this entry.                      |
-| 14096  | 4      | Unknown               | Will require further investigation as to the purpose of this entry.                      |
+| 9952   | 4      | Date Created          | Indicates a time of creation of object on the file system. (Unix: 32 bit Hex)            |
+| 9956   | 4      | Date Accessed         | Indicates a time of last access of an object. (Unix: 32 bit Hex)                         |
+| 9960   | 4      | VBin Time             | Time data was quarantined. (Unix: 32 bit Hex)                                            |
+| 9964   | 8      | Unknown               | Will require further investigation as to the purpose of this entry.                      |
+| 9972   | 16     | Unique ID             | Unique GUID                                                                              |
+| 9988   | 4096   | Unknown               | Will require further investigation as to the purpose of this entry.                      |
+| 14084  | 4      | Unknown               | Will require further investigation as to the purpose of this entry.                      |
+| 14088  | 4      | Record Type           | 0x0 = Hybrid, 0x1 = Meta, 0x2 = Quarantine                                               |
+| 14092  | 4      | Quarantine Session ID | Name of subfolder where VBN is stored                                                    |
+| 14096  | 4      | Remediation Type      | Type of remediation<br><br>0 None<br>2000 Registry<br>2001 File<br>2002 Process<br>2003 Batch File<br>2004 INI File<br>2005 Service<br>2006 Infected File<br>2007 COM Object<br>2008 Host File Entry<br>2009 Directory<br>2010 Layered Service Provider<br>2011 Internet Browser Cache |
 | 14100  | 4      | Unknown               | Will require further investigation as to the purpose of this entry.                      |
 | 14104  | 4      | Unknown               | Will require further investigation as to the purpose of this entry.                      |
 | 14108  | 4      | Unknown               | Will require further investigation as to the purpose of this entry.                      |
 | 14112  | 4      | Unknown               | Will require further investigation as to the purpose of this entry.                      |
 | 14116  | 4      | Unknown               | Will require further investigation as to the purpose of this entry.                      |
-| 14120  | 768    | Wide Description      | FQP of Quarantine File (Unicode)                                                         |
-| 14888  | 220    | Unknown               | Will require further investigation as to the purpose of this entry.                      |
+| 14120  | 4      | Unknown               | Will require further investigation as to the purpose of this entry.                      |
+| 14124  | 4      | Unknown               | Will require further investigation as to the purpose of this entry.                      |
+| 14128  | 768    | Wide Description      | FQP of Quarantine File (Unicode)                                                         |
+| 14896  | 212    | Unknown               | Will require further investigation as to the purpose of this entry.                      |
 
 </td></tr></table>
 
