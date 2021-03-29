@@ -74,7 +74,7 @@
 | 5732   | 48     | Storage Name          | Appears to always be FileSystem                                                          |
 | 5780   | 4      | Storage Instance ID   | Will require further investigation as to the purpose of this entry.                      |
 | 5784   | 4096   | Storage Key           | Will require further investigation as to the purpose of this entry.                      |
-| 9884   | 4      | Data Type             | Value which can describe the subsequent data.                                            |
+| 9880   | 4      | Data Type             | Value which can describe the subsequent data.                                            |
 | 9884   | 4      | Unknown               | Will require further investigation as to the purpose of this entry.                      |
 | 9888   | 44     | Unknown               | Will require further investigation as to the purpose of this entry.                      |
 | 9932   | 4      | Data Type             | Value which can describe the subsequent data.                                            |
